@@ -74,7 +74,7 @@ npm audit --audit-level=high
 | `pr-agent-claude` | 中央 workflow,`ubuntu-latest`(`docker run`) | same-repo PR(所有 base,晋升 PR dev → prod 除外) | 维护者决定加的第二路 pr-agent,与 `pr-agent` 的 DeepSeek 交叉验证:`provider: anthropic`(Claude Haiku 5.5,`reasoning_effort: xhigh`),org 级 secret `CLAUDE_API_KEY_FOR_PR_REVIEW`,按量计费;薄调用方,调用方传 `provider`、`reasoning_effort`、`base_branches`、`secondary_on_bases`、`describe`、`review_labels`、`persistent_comments` 与 `ignore_globs`(`ignore_globs` 与 `pr-agent.yml` 保持一致);只评论,不改 PR 正文、不打标签、每次推送发新评论;子 PR(base = feature/*)也跑;fork PR 不跑;检查名 `pr-agent-claude / pr-agent`,不是必需检查 |
 | `review-dispatch` | `ubuntu-latest` | `issue_comment`(`/review`,评论者 ∈ {OWNER,MEMBER,COLLABORATOR}) | fork PR 唯一 AI 审查通道 |
 
-四个 review bot 文件都是调用 `Synchain-oss/ci-workflows` 的薄调用方,按 **commit SHA** 引用(行尾注释 `# v1.3.4`;§0 第 3 条不放行 `@v1` 这类可变 ref),升级中央版本 = 四处一起改 SHA。除 `claude-review` 的模型由调用方的 `model` 指定(现为 Opus 5.6)外,模型、工具边界、符号链接拒审、diff 预取、draft / fork / dependabot 与晋升 PR 跳过、并发与超时都在中央;secret 由调用方逐个显式传入,只传该 workflow 用到的那一个(最小权限,不用 `secrets: inherit`)。`review-dispatch` 没有迁到中央(中央只接 `pull_request`),仍自带一份 prompt 与 `claude_args`;改 `claude-review.yml` 的 `focus` / `extra_prompt` 时要手动同步它。
+四个 review bot 文件都是调用 `Synchain-oss/ci-workflows` 的薄调用方,按 **commit SHA** 引用(行尾注释写版本;§0 第 3 条不放行 `@v1` 这类可变 ref),升级中央版本 = 四处一起改 SHA。除 `claude-review` 的模型由调用方的 `model` 指定(现为 Opus 5.6)外,模型、工具边界、符号链接拒审、diff 预取、draft / fork / dependabot 与晋升 PR 跳过、并发与超时都在中央;secret 由调用方逐个显式传入,只传该 workflow 用到的那一个(最小权限,不用 `secrets: inherit`)。`review-dispatch` 没有迁到中央(中央只接 `pull_request`),仍自带一份 prompt 与 `claude_args`;改 `claude-review.yml` 的 `focus` / `extra_prompt` 时要手动同步它。
 
 成本纪律:runner 就低不就高;按量计费 bot 克制。
 
