@@ -35,7 +35,7 @@ gh issue list -R "$REPO" --search "is:issue is:open label:flag/release-blocker"
 gh issue list -R "$REPO" --search "is:issue is:open label:prio/P0"
 ```
 
-两条都没有列出 issue,再切版本:
+两条都正常执行且没有列出 issue,再切版本(命令报错不算通过,先解决再重查):
 
 ```bash
 V=X.Y.Z
