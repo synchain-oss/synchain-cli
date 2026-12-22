@@ -40,8 +40,9 @@
   AI agent 也可以合(仅限本仓分支的子 PR,fork PR 由维护者合)。
   不属于某条主支线的改动,`feat/<slug>` 可以直接从 `dev` 拉出、提 PR 到 `dev`。
 - 合入 `dev`、`dev` → `prod`、打 tag、改仓库设置,只由维护者做。
-- 合并子 PR 或合入 `dev` 时,squash 和 merge commit 的提交正文都要带 `Signed-off-by:`(`gh pr merge <号> --squash --body "…"`):GitHub 不会自动加,
-  而主支线进 `dev`、`dev` 进 `prod` 时 DCO 逐个检查提交,merge commit 也不豁免。把 `dev` 同步进主支线用 `git merge --signoff origin/dev`。
+- 合并子 PR 或合入 `dev` 时,squash 和 merge commit 的提交正文都要带 `Signed-off-by:`。GitHub 不会自动加,用 `gh pr merge` 时自己写进 `--body`;
+  而主支线进 `dev`、`dev` 进 `prod` 时 DCO 逐个检查提交,merge commit 也不豁免。把 `dev` 同步进主支线用 `git merge --signoff origin/dev`,
+  遇到冲突时用 `git commit -s` 收尾。
 - prod = 最新已发布的版本(含 rc / beta),只收本仓 `dev` 的 PR(merge commit);发版 tag 只打在 prod 的合并提交上,
   npm 从该提交发布。不设 stage。流程见 [docs/RELEASING.md](./docs/RELEASING.md)。
 - same-repo PR:仅接受 `feat/*` | `feature/*` 来源;另放行 `dependabot/*`。
