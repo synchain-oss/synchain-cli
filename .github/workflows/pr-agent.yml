@@ -24,7 +24,7 @@ jobs:
       # 同一个 PR 上还有 pr-agent-claude 那一路。持久模式会改「最新一条带 pr-agent 标记的评论」，不管是哪一路写的，
       # 所以主评审这一路也要每次推送发新评论，否则会把 Claude 那一路的评论盖掉。
       persistent_comments: false
-      # 标签按 .github/labels.json 的词表打，不让 pr-agent 自动打 Review effort / Possible security concern。
+      # 不让 pr-agent 自动打 Review effort / Possible security concern 标签；它们不在 .github/labels.json 的词表里。
       review_labels: false
       ignore_globs: '["package-lock.json","LICENSES/*"]'
     secrets:
