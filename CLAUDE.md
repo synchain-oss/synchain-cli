@@ -36,11 +36,12 @@
 ## 1. 分支模型与工作流程
 
 - dev 为默认主干。每个功能从最新的 `dev` 新开一条主支线 `feature/<name>`;几个功能可以同时各有一条,不设长期共用的主支线。
-- 子支线 `feat/<slug>` 从所属的 `feature/<name>` 拉出,做完提 PR 合回同一条。评论全部处理完、review 干净后可以合入,AI agent 也可以合。
+- 子支线 `feat/<slug>` 从所属的 `feature/<name>` 拉出,做完提 PR 合回同一条。§2 本地 gates 全过、评论全部处理完、review 干净后可以合入,
+  AI agent 也可以合(仅限本仓分支的子 PR,fork PR 由维护者合)。
   不属于某条主支线的改动,`feat/<slug>` 可以直接从 `dev` 拉出、提 PR 到 `dev`。
 - 合入 `dev`、`dev` → `prod`、打 tag、改仓库设置,只由维护者做。
-- 合并子 PR 时,squash 和 merge commit 的提交正文都要带 `Signed-off-by:`(`gh pr merge <号> --squash --body "…"`):GitHub 不会自动加,
-  而主支线进 `dev` 时 DCO 逐个检查提交,merge commit 也不豁免。
+- 合并子 PR 或合入 `dev` 时,squash 和 merge commit 的提交正文都要带 `Signed-off-by:`(`gh pr merge <号> --squash --body "…"`):GitHub 不会自动加,
+  而主支线进 `dev`、`dev` 进 `prod` 时 DCO 逐个检查提交,merge commit 也不豁免。把 `dev` 同步进主支线用 `git merge --signoff origin/dev`。
 - prod = 最新已发布的版本(含 rc / beta),只收本仓 `dev` 的 PR(merge commit);发版 tag 只打在 prod 的合并提交上,
   npm 从该提交发布。不设 stage。流程见 [docs/RELEASING.md](./docs/RELEASING.md)。
 - same-repo PR:仅接受 `feat/*` | `feature/*` 来源;另放行 `dependabot/*`。
