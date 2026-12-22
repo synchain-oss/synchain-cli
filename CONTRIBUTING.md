@@ -16,7 +16,7 @@ issue/PR 接受中文或英文;维护者内部沟通用中文。
 
 ## 3. 分支模型
 
-- 内部:主支线 `feature/extraction`,子支线 `feat/<TASK-ID>-<slug>`;子 PR base = `feature/extraction`。
+- 内部:每个功能从最新的 `dev` 新开一条主支线 `feature/<name>`,可以几条并行;子支线 `feat/<slug>` 从所属主支线拉出,提 PR 合回同一条。不属于某条主支线的改动,`feat/<slug>` 可以直接提 PR 到 `dev`。谁能合并、合并时怎么带 `Signed-off-by`,见 [CLAUDE.md](./CLAUDE.md) §1。
 - 外部贡献者(仓库转为公开、Allow forking 打开后):fork → 任意分支名(请不要用 `dev`/`stage`/`prod`/`feature/v1`/`feature/extraction`)→ PR 到 `dev`。维护者会手工加 `source/external` label 并人工 review;自动化 review 只在维护者分支上运行,首次响应可能较慢。大改动请先开 issue 讨论。
 
 ## 4. Commit 规范
