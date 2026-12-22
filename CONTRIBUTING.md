@@ -17,7 +17,7 @@ issue/PR 接受中文或英文;维护者内部沟通用中文。
 ## 3. 分支模型
 
 - 内部:主支线 `feature/extraction`,子支线 `feat/<TASK-ID>-<slug>`;子 PR base = `feature/extraction`。
-- 外部贡献者(仓库转为公开、Allow forking 打开后):fork → 任意分支名(请不要用 `dev`/`stage`/`prod`/`feature/v1`/`feature/extraction`)→ PR 到 `dev`。维护者会手工加 `external` label 并人工 review;自动化 review 只在维护者分支上运行,首次响应可能较慢。大改动请先开 issue 讨论。
+- 外部贡献者(仓库转为公开、Allow forking 打开后):fork → 任意分支名(请不要用 `dev`/`stage`/`prod`/`feature/v1`/`feature/extraction`)→ PR 到 `dev`。维护者会手工加 `source/external` label 并人工 review;自动化 review 只在维护者分支上运行,首次响应可能较慢。大改动请先开 issue 讨论。
 
 ## 4. Commit 规范
 
@@ -60,3 +60,11 @@ npm audit --audit-level=high
 
 公开仓库应当保持的 GitHub 设置(分支保护、secret scanning、fork PR 审批等)见
 [docs/PUBLIC_LAUNCH_SETTINGS.md](./docs/PUBLIC_LAUNCH_SETTINGS.md)。
+
+## 11. 标签
+
+词表见 [.github/labels.json](./.github/labels.json),各标签的判据见[组织标签标准](https://github.com/synchain-oss/ci-workflows/blob/main/labels/README.md)。
+
+- 用 issue 模板提交时,类型和 `status/needs-triage` 会自动打上,优先级由维护者分拣时定,你不用管标签。
+- 维护者和 AI agent 直接开 issue 时:恰好一个 `type/` 加一个 `prio/`,不打 `status/needs-triage`;评审里留到以后做的意见另加 `source/review`。
+- `flag/frozen-contract` 只表示触及冻结契约,不代表已批准;等维护者批准期间另加 `status/needs-decision`。

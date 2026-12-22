@@ -39,7 +39,7 @@
 - prod = 最新已发布的版本(含 rc / beta),只收本仓 `dev` 的 PR(merge commit);发版 tag 只打在 prod 的合并提交上,
   npm 从该提交发布。不设 stage。流程见 [docs/RELEASING.md](./docs/RELEASING.md)。
 - same-repo PR:仅接受 `feat/*` | `feature/*` 来源;另放行 `dependabot/*`。
-- fork PR:免除 `feat/*` 命名规则,但 head 分支名不得为 `dev`/`stage`/`prod`/`feature/v1`/`feature/extraction`;只跑无 secrets 的构建/测试,review bot 不自动跑,维护者手工加 `external` label。
+- fork PR:免除 `feat/*` 命名规则,但 head 分支名不得为 `dev`/`stage`/`prod`/`feature/v1`/`feature/extraction`;只跑无 secrets 的构建/测试,review bot 不自动跑,维护者手工加 `source/external` label。
 - branch-gate(required context)还承担 DCO(Signed-off-by)与冻结契约 path guard 两条断言。
 - commit 规范:`type(scope): 描述`,描述可中可英;必须 `git commit -s`(DCO)。
 
@@ -129,3 +129,13 @@ CLI 与 Synchain 主应用之间没有代码级 import,只有一份运行时 HTT
 · src/ 整体 ≥ 80%
 · 交互式 prompts 与 process.exit 路径排除在 include 之外
 不达标 → CI 红,不得合并。
+
+## 9. 标签
+
+词表的唯一真源是 [.github/labels.json](./.github/labels.json),各标签的判据见[组织标签标准](https://github.com/synchain-oss/ci-workflows/blob/main/labels/README.md)。不要在 GitHub 上临时新建词表外的标签。
+
+- agent 开 issue:恰好一个 `type/` 加一个 `prio/`,不打 `status/needs-triage`(它只由 issue 模板自动打)。
+- 评审里留到以后做的意见,开 issue 时另加 `source/review`。
+- PR 同样恰好一个 `type/` 加一个 `prio/`,有关联 issue 时沿用它的。
+- `flag/frozen-contract` 只表示触及冻结契约(§5),不代表已批准,批准后也不摘;等维护者批准期间另加 `status/needs-decision`,批准后摘掉后者。
+- `docs/contract-changes/` 里的旧文档仍写 `status/frozen-contract`,那是改名前的历史记录,不改。
