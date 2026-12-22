@@ -3,7 +3,7 @@ name: Claude PR Review (Opus 5.6)
 # Claude（Opus 5.6）代码审查，走用户的 Claude 订阅（OAuth token，不按量计费）。只审不改。
 # 所有非晋升 PR 都跑（跳过 draft / fork / dependabot；dev → prod 的晋升 PR 不审）。
 # 工具边界、符号链接拒审、diff 预取等安全设置都在 Synchain-oss/ci-workflows 的 claude-review.yml
-# 里统一维护；这里只放本仓专属的审查重点（focus）与背景（extra_prompt，含 CLAUDE.md §0 第 5 条要求的「不可信数据声明」）。
+# 里统一维护；这里只放所用模型（model）、本仓专属的审查重点（focus）与背景（extra_prompt，含 CLAUDE.md §0 第 5 条要求的「不可信数据声明」）。
 # review-dispatch.yml 自带一份 prompt（与本文件的审查要点同源，但不自动同步），改 focus / extra_prompt 时要同步它。
 
 on:
