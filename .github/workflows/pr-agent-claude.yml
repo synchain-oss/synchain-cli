@@ -24,7 +24,7 @@ jobs:
       contents: read
       issues: write
       pull-requests: write
-    uses: Synchain-oss/ci-workflows/.github/workflows/pr-agent.yml@746e86640f44c5b0d352b2b27e6f29931e315f45 # main 2026-12-22, v2.2.0 not tagged yet
+    uses: Synchain-oss/ci-workflows/.github/workflows/pr-agent.yml@746e86640f44c5b0d352b2b27e6f29931e315f45 # v2.2.0
     with:
       provider: anthropic
       reasoning_effort: xhigh
