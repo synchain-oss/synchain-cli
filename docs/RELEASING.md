@@ -28,6 +28,15 @@ purge jsDelivr,五处回读                                       §7
 
 ## 2. 发版 PR:切版本
 
+动手前先查两类未关闭的 issue,**任一条有输出就暂停发版**,关掉后再继续:
+
+```bash
+gh issue list -R "$REPO" --search "is:issue is:open label:flag/release-blocker"
+gh issue list -R "$REPO" --search "is:issue is:open label:prio/P0"
+```
+
+都没有,再切版本:
+
 ```bash
 V=X.Y.Z
 git fetch origin
