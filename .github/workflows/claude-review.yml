@@ -1,6 +1,6 @@
-name: Claude PR Review (Opus 5.5)
+name: Claude PR Review (Opus 5.6)
 
-# Claude（Opus 5.5）代码审查，走用户的 Claude 订阅（OAuth token，不按量计费）。只审不改。
+# Claude（Opus 5.6）代码审查，走用户的 Claude 订阅（OAuth token，不按量计费）。只审不改。
 # 所有非晋升 PR 都跑（跳过 draft / fork / dependabot；dev → prod 的晋升 PR 不审）。
 # 工具边界、符号链接拒审、diff 预取等安全设置都在 Synchain-oss/ci-workflows 的 claude-review.yml
 # 里统一维护；这里只放本仓专属的审查重点（focus）与背景（extra_prompt，含 CLAUDE.md §0 第 5 条要求的「不可信数据声明」）。
@@ -21,6 +21,7 @@ jobs:
       actions: read
     uses: Synchain-oss/ci-workflows/.github/workflows/claude-review.yml@5d411aa54da0f04eb7fd0ded19e804b79c1d7dde # v1.3.4
     with:
+      model: claude-opus-5-6
       focus: |
         ### 1. 鉴权与凭据(最高优先级)
         - CLI key(`synch_live_sk_*`)绝不进 argv / stdout / stderr / 日志 / 错误信息;任何打印 key 的路径 = 【红旗】。
