@@ -57,3 +57,7 @@ run 日志顶部记着当次的镜像版本。
 ## 公开仓库设置
 
 见 [PUBLIC_LAUNCH_SETTINGS.md](./PUBLIC_LAUNCH_SETTINGS.md)。
+
+## 临时测试
+
+这一行只用于验证 review 检查,不会合入。
