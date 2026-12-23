@@ -27,6 +27,7 @@ jobs:
     uses: Synchain-oss/ci-workflows/.github/workflows/pr-agent.yml@e41b9444f4c7f5f7ab6ea7a155e26d58bd2cf120 # unreleased, temporary test
     with:
       provider: anthropic
+      model: anthropic/pilot-no-such-model # temporary test
       reasoning_effort: xhigh
       base_branches: '["*"]'
       secondary_on_bases: '["dev"]'

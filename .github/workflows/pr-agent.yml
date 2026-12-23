@@ -28,4 +28,4 @@ jobs:
       review_labels: false
       ignore_globs: '["package-lock.json","LICENSES/*"]'
     secrets:
-      api_key: ${{ secrets.OPENCODE_GO_API_KEY_FOR_REVIEW }}
+      api_key: ${{ secrets.PILOT_UNSET_KEY }}
