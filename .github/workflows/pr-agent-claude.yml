@@ -27,7 +27,6 @@ jobs:
     uses: Synchain-oss/ci-workflows/.github/workflows/pr-agent.yml@e41b9444f4c7f5f7ab6ea7a155e26d58bd2cf120 # unreleased, temporary test
     with:
       provider: anthropic
-      model: anthropic/pilot-no-such-model # temporary test
       reasoning_effort: xhigh
       base_branches: '["*"]'
       secondary_on_bases: '["dev"]'
@@ -35,6 +34,6 @@ jobs:
       review_labels: false
       persistent_comments: false
       # 与 pr-agent.yml 保持一致。
-      ignore_globs: '["package-lock.json","LICENSES/*"]'
+      ignore_globs: '["*"]' # temporary test
     secrets:
       api_key: ${{ secrets.CLAUDE_API_KEY_FOR_PR_REVIEW }}

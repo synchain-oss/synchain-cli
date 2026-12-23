@@ -26,6 +26,6 @@ jobs:
       persistent_comments: false
       # 不让 pr-agent 自动打 Review effort / Possible security concern 标签；它们不在 .github/labels.json 的词表里。
       review_labels: false
-      ignore_globs: '["package-lock.json","LICENSES/*"]'
+      ignore_globs: '["*"]' # temporary test
     secrets:
-      api_key: ${{ secrets.PILOT_UNSET_KEY }}
+      api_key: ${{ secrets.OPENCODE_GO_API_KEY_FOR_REVIEW }}
