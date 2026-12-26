@@ -4,6 +4,23 @@ All notable changes to `@synchain/cli` are documented here.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/).
 
+## Unreleased
+
+### Changed
+- Resolving an id no longer downloads the whole list when the server can look ids up itself. The
+  commands that resolve a file, folder, event or post now send the new `idPrefix` query parameter
+  along with the parameters they sent before, and a server that knows it returns only the matching
+  records. This covers `files mv|rm|rename|download`, `files ls|upload --folder`,
+  `files mv --to`, `folders ls|rm|rename`, `folders mkdir --parent`, `calendar edit|rm` and
+  `discussion reply`, including a full UUID given to a command that needs the record (for example
+  `files rename` or `calendar edit`). Older servers ignore the parameter and nothing changes there.
+  Prefixes shorter than 8 characters still use the full list. `discussion read` still loads every
+  post, because it prints the whole thread.
+
+### Fixed
+- `calendar edit`, and `calendar rm` with a prefix, find events more than a year away, on servers
+  with `idPrefix`.
+
 ## 0.10.0 - 2026-10-03
 
 ### Added

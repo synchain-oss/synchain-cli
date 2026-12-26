@@ -22,7 +22,7 @@ import { reportDryRun } from "../dry-run.js";
 import { renderTable } from "../util/table.js";
 import { Progress } from "../util/progress.js";
 import { promptConfirm } from "../util/prompt.js";
-import { isUuid, resolveByPrefix } from "../util/resolve-id.js";
+import { idPrefixParam, isUuid, resolveByPrefix } from "../util/resolve-id.js";
 import { assertSafeBaseUrl } from "../util/url.js";
 import { sanitizeInline, shortId } from "../util/sanitize.js";
 
@@ -181,10 +181,14 @@ async function nextAvailablePath(p: string): Promise<string> {
   return candidate; // pathological dir; give up and let the write proceed
 }
 
-/** Every file across the project (root + all folders). Used for id-prefix resolution. */
-async function fetchAllFilesInProject(projectId: string): Promise<FileDTO[]> {
+/**
+ * The files `input` may refer to, across the project (root + all folders): the matches only, or
+ * every file from a server without `idPrefix` (see idPrefixParam).
+ */
+async function fetchFileCandidates(projectId: string, input: string): Promise<FileDTO[]> {
+  const params = new URLSearchParams({ all: "1", ...idPrefixParam(input) });
   const res = await apiFetch<FilesListResponse>(
-    `/api/projects/${encodeURIComponent(projectId)}/files?all=1`
+    `/api/projects/${encodeURIComponent(projectId)}/files?${params.toString()}`
   );
   return res.files;
 }
@@ -192,16 +196,13 @@ async function fetchAllFilesInProject(projectId: string): Promise<FileDTO[]> {
 /**
  * Resolve a file id (full UUID or 8-char prefix) to its full record.
  *
- * this still walks the whole project even for a full UUID, because
- * mv/rm/rename need the record's `name` (for their confirmations, success lines
- * and the rename extension check) and the only single-file endpoint
- * (`GET /files/[fileId]`) streams the bytes rather than returning metadata — there
- * is no metadata-by-id endpoint to short-circuit to. `download` (which needs only
- * the id, the name arriving via Content-Disposition) does short-circuit; see
- * runFilesDownload.
+ * A full UUID is looked up too, because mv/rm/rename need the record's `name` (for their
+ * confirmations, success lines and the rename extension check) and `GET /files/[fileId]`
+ * streams the bytes rather than returning metadata. `download` (which needs only the id, the
+ * name arriving via Content-Disposition) skips the lookup; see runFilesDownload.
  */
 async function resolveFile(projectId: string, input: string): Promise<FileDTO> {
-  return resolveByPrefix(input, () => fetchAllFilesInProject(projectId), "file");
+  return resolveByPrefix(input, () => fetchFileCandidates(projectId, input), "file");
 }
 
 /** Resolve a folder id (full UUID or prefix) to a full UUID, or return null for "root". */
@@ -209,8 +210,9 @@ async function resolveFolderId(projectId: string, input: string): Promise<string
   const folder = await resolveByPrefix(
     input,
     async () => {
+      const qs = new URLSearchParams(idPrefixParam(input)).toString();
       const res = await apiFetch<{ folders: FolderRow[] }>(
-        `/api/projects/${encodeURIComponent(projectId)}/folders`
+        `/api/projects/${encodeURIComponent(projectId)}/folders${qs ? `?${qs}` : ""}`
       );
       return res.folders;
     },
@@ -450,7 +452,7 @@ export async function runFilesDownload(fileId: string, flags: FilesFlags): Promi
   try {
     const projectId = resolveActiveProject(cfg, flags.project);
     // a full UUID hits the file endpoint directly; only an 8-char
-    // prefix needs the project-wide walk. The endpoint carries the authoritative
+    // prefix needs a lookup. The endpoint carries the authoritative
     // filename in Content-Disposition, so the DB name is only a fallback here.
     let downloadId: string;
     let fallbackName: string;
