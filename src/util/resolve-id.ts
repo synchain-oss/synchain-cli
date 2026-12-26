@@ -78,6 +78,25 @@ export function isUuid(input: string): boolean {
   return input.length === 36 && UUID_RE.test(input);
 }
 
+/** Shortest prefix the API's `idPrefix` accepts: the first UUID group, which is what `ls` prints. */
+const ID_PREFIX_MIN = 8;
+
+/**
+ * The `idPrefix` query parameter for a list request made to resolve `input`, or nothing when
+ * `input` is not a UUID prefix of at least 8 characters (the API answers 400 to those).
+ *
+ * Always send it **together with** the parameters the full listing needs, and always match the
+ * answer with {@link resolveByPrefix}. A server that knows `idPrefix` returns only the matching
+ * records (a handful at most) from the whole project; an older one ignores the parameter and
+ * returns the full list. The caller cannot tell which it was, and does not have to.
+ */
+export function idPrefixParam(input: string): { idPrefix?: string } {
+  if (input.length < ID_PREFIX_MIN) return {};
+  // Padding to a whole UUID checks the characters, the hyphen positions and the length at once.
+  const padded = input + "00000000-0000-0000-0000-000000000000".slice(input.length);
+  return isUuid(padded) ? { idPrefix: input } : {};
+}
+
 /**
  * Resolve a user-supplied id input (8-char prefix OR full UUID) to a full record
  * by fetching a list of candidates and matching.

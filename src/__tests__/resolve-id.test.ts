@@ -4,6 +4,7 @@ import {
   IdResolutionError,
   isUuid,
   projectRefLabel,
+  idPrefixParam,
   resolveByPrefix,
   resolveProjectRef,
 } from "../util/resolve-id.js";
@@ -440,4 +441,21 @@ describe("projectRefLabel", () => {
       "dddd4444"
     );
   });
+});
+
+describe("idPrefixParam", () => {
+  const id = "3f9a1c2b-4d5e-4f60-8a7b-9c0d1e2f3a4b";
+
+  it("sends every UUID prefix from 8 characters up to the full id", () => {
+    for (let n = 8; n <= 36; n++) {
+      expect(idPrefixParam(id.slice(0, n)), `length ${n}`).toEqual({ idPrefix: id.slice(0, n) });
+    }
+  });
+
+  it.each(["", "3f9a1c2", "3f9a1c2g", "3f9a1c2b4", "3f9a-1c2b", `${id}0`, `${id}\n`, " 3f9a1c2b", "3f9a1c2b%"])(
+    "sends nothing for %j, which the API would answer with 400",
+    (input) => {
+      expect(idPrefixParam(input)).toEqual({});
+    }
+  );
 });
