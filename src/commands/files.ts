@@ -632,7 +632,7 @@ export async function runFilesRm(fileId: string, flags: FilesFlags): Promise<voi
       return;
     }
 
-    // 1. Resolve 8-char prefix → full record via a project-wide files walk.
+    // 1. Resolve 8-char prefix → full record.
     const resolved = await resolveFile(projectId, fileId);
 
     // 2. --dry-run stops after resolution and BEFORE the confirmation: nothing will be deleted,

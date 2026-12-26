@@ -14,6 +14,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
   `files mv --to`, `folders ls|rm|rename`, `folders mkdir --parent`, `calendar edit|rm` and
   `discussion reply`, including a full UUID given to a command that needs the record (for example
   `files rename` or `calendar edit`). Older servers ignore the parameter and nothing changes there.
+  A server with `idPrefix` returns at most 10 matches, so an `ambiguous_id` message counts up to 10.
   Prefixes shorter than 8 characters still use the full list. `discussion read` still loads every
   post, because it prints the whole thread.
 
