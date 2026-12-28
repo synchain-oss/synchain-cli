@@ -5,7 +5,7 @@ import { loadConfig } from "../config.js";
 import { reportDryRun } from "../dry-run.js";
 import { sanitizeInline, shortId } from "../util/sanitize.js";
 import { renderTable } from "../util/table.js";
-import { resolveByPrefix } from "../util/resolve-id.js";
+import { idPrefixParam, resolveByPrefix } from "../util/resolve-id.js";
 
 // Mirrors the server's file-name rule (no path separators, no control chars); the server
 // validates independently and has the final say.
@@ -45,9 +45,11 @@ export interface FoldersFlags {
   dryRun?: boolean;
 }
 
-async function fetchAllFolders(projectId: string): Promise<Folder[]> {
+/** All folders; with `idInput`, only those it may refer to if the server can (see idPrefixParam). */
+async function fetchFolders(projectId: string, idInput = ""): Promise<Folder[]> {
+  const qs = new URLSearchParams(idPrefixParam(idInput)).toString();
   const res = await apiFetch<FoldersListResponse>(
-    `/api/projects/${encodeURIComponent(projectId)}/folders`
+    `/api/projects/${encodeURIComponent(projectId)}/folders${qs ? `?${qs}` : ""}`
   );
   return res.folders;
 }
@@ -65,7 +67,7 @@ export function folderLabel(f: { id: string; name: string }): string {
 
 /** Resolve a folder id (full UUID or prefix) to its record. */
 async function resolveFolder(projectId: string, input: string): Promise<Folder> {
-  return resolveByPrefix(input, () => fetchAllFolders(projectId), "folder");
+  return resolveByPrefix(input, () => fetchFolders(projectId, input), "folder");
 }
 
 /**

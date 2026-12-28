@@ -4,7 +4,7 @@ import { apiFetch, ApiError, reportError, resolveActiveProject, wantsJson } from
 import { loadConfig } from "../config.js";
 import { reportDryRun } from "../dry-run.js";
 import { renderTable } from "../util/table.js";
-import { isUuid, resolveByPrefix } from "../util/resolve-id.js";
+import { idPrefixParam, isUuid, resolveByPrefix } from "../util/resolve-id.js";
 import { sanitizeInline, shortId } from "../util/sanitize.js";
 
 // Schedule tags the calendar API accepts (see docs/reference.md#calendar). The server has
@@ -247,13 +247,18 @@ export async function runCalendarLs(flags: CalendarFlags): Promise<void> {
   }
 }
 
-/** Fetch events in a wide window (±1 year) for id-prefix resolution. */
-async function fetchAllEventsForResolve(projectId: string): Promise<ScheduleEvent[]> {
+/**
+ * The events `input` may refer to. A server with `idPrefix` ignores the window and looks through
+ * the whole project; one without it returns every event in the window (±1 year), so there an
+ * event further away is not found (see idPrefixParam).
+ */
+async function fetchEventCandidates(projectId: string, input: string): Promise<ScheduleEvent[]> {
   const now = Date.now();
   const oneYearMs = 365 * 24 * 60 * 60 * 1000;
   const params = new URLSearchParams({
     startDate: new Date(now - oneYearMs).toISOString(),
     endDate: new Date(now + oneYearMs).toISOString(),
+    ...idPrefixParam(input),
   });
   const res = await apiFetch<ScheduleListResponse>(
     `/api/projects/${encodeURIComponent(projectId)}/schedule?${params.toString()}`
@@ -266,12 +271,11 @@ export async function runCalendarEdit(eventId: string, flags: CalendarFlags): Pr
   try {
     const projectId = resolveActiveProject(cfg, flags.project);
     // edit always needs the full event record (the PATCH re-validates
-    // the whole body, so we merge changes onto the current values), and schedule
-    // exposes no single-event GET — a full UUID can't short-circuit the window
-    // fetch here. rm, which needs only the id, does short-circuit (see runCalendarRm).
+    // the whole body, so we merge changes onto the current values), so a full UUID is
+    // looked up too. rm, which needs only the id, skips the lookup (see runCalendarRm).
     const event = await resolveByPrefix(
       eventId,
-      () => fetchAllEventsForResolve(projectId),
+      () => fetchEventCandidates(projectId, eventId),
       "event"
     );
 
@@ -379,16 +383,15 @@ export async function runCalendarRm(eventId: string, flags: CalendarFlags): Prom
   const cfg = await loadConfig();
   try {
     const projectId = resolveActiveProject(cfg, flags.project);
-    // a full UUID is DELETE-able directly — only an 8-char prefix
-    // needs the ±1yr window fetch (schedule has no single-event GET to resolve
-    // against, so a prefix still has to be matched client-side).
+    // a full UUID is DELETE-able directly — only an 8-char prefix needs a lookup.
     const resolvedId = isUuid(eventId)
       ? eventId
-      : (await resolveByPrefix(eventId, () => fetchAllEventsForResolve(projectId), "event")).id;
+      : (await resolveByPrefix(eventId, () => fetchEventCandidates(projectId, eventId), "event"))
+          .id;
 
     // Same resolution path as the real run, minus the DELETE. A full UUID is not looked up:
-    // there is no single-event GET, and the +-1 year window would miss events outside it,
-    // reporting "no such event" for one the real DELETE would remove.
+    // on a server without `idPrefix` the +-1 year window would miss events outside it, reporting
+    // "no such event" for one the real DELETE would remove.
     if (flags.dryRun) {
       reportDryRun(flags, {
         action: "calendar.rm",

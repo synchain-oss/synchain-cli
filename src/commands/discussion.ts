@@ -4,7 +4,7 @@ import { apiFetch, ApiError, reportError, resolveActiveProject, wantsJson } from
 import { loadConfig } from "../config.js";
 import { reportDryRun } from "../dry-run.js";
 import { renderTable } from "../util/table.js";
-import { isUuid, resolveByPrefix } from "../util/resolve-id.js";
+import { idPrefixParam, isUuid, resolveByPrefix } from "../util/resolve-id.js";
 import { sanitizeInline, sanitizeBlock, shortId, safeNumber } from "../util/sanitize.js";
 
 // Discussion categories POST /discussion accepts (see docs/reference.md#discussion).
@@ -87,9 +87,11 @@ async function readStdin(): Promise<string> {
   return Buffer.concat(chunks).toString("utf8");
 }
 
-async function fetchPosts(projectId: string): Promise<DiscussionPost[]> {
+/** Every post; with `idInput`, only those it may refer to if the server can (see idPrefixParam). */
+async function fetchPosts(projectId: string, idInput = ""): Promise<DiscussionPost[]> {
+  const qs = new URLSearchParams(idPrefixParam(idInput)).toString();
   const res = await apiFetch<DiscussionListResponse>(
-    `/api/projects/${encodeURIComponent(projectId)}/discussion`
+    `/api/projects/${encodeURIComponent(projectId)}/discussion${qs ? `?${qs}` : ""}`
   );
   return res.posts;
 }
@@ -271,6 +273,7 @@ export async function runDiscussionRead(postId: string, flags: DiscussionFlags):
   const cfg = await loadConfig();
   try {
     const projectId = resolveActiveProject(cfg, flags.project);
+    // Every post, not a lookup by prefix: the whole thread around the match is printed below.
     const posts = await fetchPosts(projectId);
     // Resolve exactly like `discussion reply` (exact id → unique prefix → error on
     // zero/ambiguous). A previous `find(startsWith)` silently picked the first hit,
@@ -410,13 +413,13 @@ export async function runDiscussionReply(
       return;
     }
 
-    // a full UUID posts directly — only an 8-char prefix needs the
-    // full-thread fetch (discussion has no single-post GET to resolve against).
+    // a full UUID posts directly — only an 8-char prefix needs a lookup.
     // The server rejects non-UUIDs at request validation, and the POST validates that the
     // parent exists (its 404 is handled below), so no client-side pre-check is lost.
     const parentId = isUuid(parentPostId)
       ? parentPostId
-      : (await resolveByPrefix(parentPostId, () => fetchPosts(projectId), "post")).id;
+      : (await resolveByPrefix(parentPostId, () => fetchPosts(projectId, parentPostId), "post"))
+          .id;
 
     // After the parent resolves: replying under the wrong thread is the one way this command
     // does damage, and an 8-char prefix is exactly where that goes wrong.
