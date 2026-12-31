@@ -17,10 +17,10 @@ work a script or an AI agent can do. With `synchain` you handle a project's **fi
 
 [Website](https://www.synchain.ca/) · [Install](#install) · [Quick start on the website](https://www.synchain.ca/quickstart#install-cli) · [npm](https://www.npmjs.com/package/@synchain/cli) · [Releases](https://github.com/synchain-oss/synchain-cli/releases)
 
-**Status:** the released version is 0.10.0, on npm and on
-[Releases](https://github.com/synchain-oss/synchain-cli/releases). Two changes on the `dev` branch
-are not released yet: id lookup by the server, and a fix so that `calendar edit` and `calendar rm`
-find events more than a year away. See the [changelog](./CHANGELOG.md).
+**Status:** released versions are on [npm](https://www.npmjs.com/package/@synchain/cli) and on
+[Releases](https://github.com/synchain-oss/synchain-cli/releases). The
+[changelog](https://github.com/synchain-oss/synchain-cli/blob/dev/CHANGELOG.md) on the `dev` branch
+also lists changes that are not released yet.
 
 ## Why Synchain CLI
 
@@ -91,7 +91,8 @@ Run `synchain help` or `synchain <group> --help` for options. Read commands acce
 
 The Scope column shows the access a command needs. Your key and the project must both allow it.
 Files and Discussion access are on by default. Calendar and Members access are off until they are
-turned on. See [Scopes](./docs/reference.md#scopes).
+turned on. You turn on your key's access under **Settings → CLI Access**; a project admin turns on
+the project's under **Project Settings → Project CLI Access**. See [Scopes](./docs/reference.md#scopes).
 
 ## For scripts and AI agents
 
@@ -124,9 +125,9 @@ Details: [docs/install-for-agents.md](./docs/install-for-agents.md).
 ## Requirements & scope of this repo
 
 **This repository is the CLI client only.** The Synchain platform (the server) is a
-closed-source service hosted at `https://www.synchain.ca`. You need a Synchain
-account and a CLI key generated under **Settings → CLI Access** to use this tool — you
-cannot self-host the server from this repo.
+closed-source service hosted at `https://www.synchain.ca`. `https://www.synchain.cn` is the same
+platform with the same accounts and keys. You need a Synchain account and a CLI key generated under
+**Settings → CLI Access** to use this tool — you cannot self-host the server from this repo.
 
 The key is stored in the OS config dir (`%APPDATA%\synchain` / `~/.config/synchain`,
 mode `0600`) and is **never** accepted via an argv flag (use `SYNCHAIN_TOKEN` in CI, or
@@ -162,7 +163,7 @@ Synchain 的命令行工具。Synchain 是一站式音乐与音频制作协作�
 
 [官网](https://www.synchain.cn/zh) · [安装](#安装) · [官网上的快速上手](https://www.synchain.cn/zh/quickstart#install-cli) · [npm](https://www.npmjs.com/package/@synchain/cli) · [Releases](https://github.com/synchain-oss/synchain-cli/releases)
 
-**状态:** 已发布的版本是 0.10.0,在 npm 和 [Releases](https://github.com/synchain-oss/synchain-cli/releases) 上。`dev` 分支上还有两项改动没有发布:id 改由服务器查找;修复了 `calendar edit` 和 `calendar rm` 找不到一年以外事件的问题。详见 [CHANGELOG](./CHANGELOG.md)。
+**状态:** 已发布的版本在 [npm](https://www.npmjs.com/package/@synchain/cli) 和 [Releases](https://github.com/synchain-oss/synchain-cli/releases) 上。`dev` 分支的 [CHANGELOG](https://github.com/synchain-oss/synchain-cli/blob/dev/CHANGELOG.md) 里还列出了没有发布的改动。
 
 ## 为什么用 Synchain CLI
 
@@ -216,7 +217,7 @@ synchain files upload ./mix.wav      # 上传文件到该项目
 
 各命令的选项见 `synchain help` 或 `synchain <分组> --help`。读取类命令支持 `--json`。
 
-scope 一栏是命令需要的权限,key 和项目两边都要允许。文件和讨论的权限默认开启。日历和成员的权限默认关闭,要先打开才能用。详见 [Scopes](./docs/reference.md#scopes)。
+scope 一栏是命令需要的权限,key 和项目两边都要允许。文件和讨论的权限默认开启。日历和成员的权限默认关闭,要先打开才能用。key 的权限由你在 **账号设置 → CLI 访问** 里打开,项目的权限由项目管理员在 **项目设置 → 项目级 CLI 访问** 里打开。详见 [Scopes](./docs/reference.md#scopes)。
 
 ## 面向脚本与 AI agent
 
@@ -237,7 +238,7 @@ scope 一栏是命令需要的权限,key 和项目两边都要允许。文件和
 
 ## 需求与本仓库范围
 
-本仓库只是 CLI 客户端;服务端是 `https://www.synchain.ca` 上的闭源平台(需账号 + **账号设置 → CLI 访问** 生成的 key,无法用本仓库自建)。key 存于 `%APPDATA%\synchain` / `~/.config/synchain`(mode `0600`),绝不走 argv;CLI key 发布的帖标记 `is_ai_generated=true`,网页上显示「AI」徽章,终端里显示 `[AI]`。
+本仓库只是 CLI 客户端;服务端是 `https://www.synchain.ca` 上的闭源平台,`https://www.synchain.cn` 是同一个平台,账号和 key 通用(需账号 + **账号设置 → CLI 访问** 生成的 key,无法用本仓库自建)。key 存于 `%APPDATA%\synchain` / `~/.config/synchain`(mode `0600`),绝不走 argv;CLI key 发布的帖标记 `is_ai_generated=true`,网页上显示「AI」徽章,终端里显示 `[AI]`。
 
 ## 许可证
 
