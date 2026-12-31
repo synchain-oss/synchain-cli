@@ -4,9 +4,42 @@
 
 **English** · [简体中文](#简体中文)
 
+> Upload a mix, post a note to your team and check the project calendar without leaving the terminal.
+
+<p align="center"><img src="https://raw.githubusercontent.com/synchain-oss/synchain-cli/dev/docs/images/readme/cli-upload-post-en.png" alt="A terminal session: a dry run, an upload of mix.wav, a discussion post, and the post read back with the [AI] mark" width="820"></p>
+<p align="center"><sub>Rehearse, upload a mix, post a note and read it back. Real CLI output against a local mock server; names and file are demo data.</sub></p>
+
 Command-line interface for Synchain — the all-in-one music and audio production collaboration
-platform. Manage project **files**, **calendar events**, **discussion**, **members** and
-**notifications** from your terminal — built for humans and AI agents alike.
+platform. Uploading files and posting updates by hand in the browser takes time, and much of it is
+work a script or an AI agent can do. With `synchain` you handle a project's **files**,
+**calendar events** and **discussion** from the terminal, and you can read its **members** and
+**notifications**.
+
+[Website](https://www.synchain.ca/) · [Install](#install) · [Quick start on the website](https://www.synchain.ca/quickstart#install-cli) · [npm](https://www.npmjs.com/package/@synchain/cli) · [Releases](https://github.com/synchain-oss/synchain-cli/releases)
+
+**Status:** the released version is 0.10.0, on npm and on
+[Releases](https://github.com/synchain-oss/synchain-cli/releases). Two changes on the `dev` branch
+are not released yet: id lookup by the server, and a fix so that `calendar edit` and `calendar rm`
+find events more than a year away. See the [changelog](./CHANGELOG.md).
+
+## Why Synchain CLI
+
+- **Send a bounce without opening the browser.** `synchain files upload ./mix.wav` puts the file
+  in your project.
+- **Rehearse first.** Every command that changes data takes `--dry-run`. It tells you what would
+  change and leaves the project as it is.
+- **Made for scripts and AI agents.** Output and errors can be JSON, and one call lists every
+  command and option.
+- **Posts from the CLI are marked.** A post written with a CLI key shows an AI badge in the web
+  app and `[AI]` in the terminal.
+- **Two locks on access.** A section opens to the CLI only when both your key and the project
+  allow it. Files and Discussion are on by default. Calendar and Members are off until they are
+  turned on.
+- **Your key stays off the command line.** You paste it into a hidden prompt, or `login` reads it
+  from an environment variable.
+
+<p align="center"><img src="https://raw.githubusercontent.com/synchain-oss/synchain-cli/dev/docs/images/readme/discussion-ai-badge-en.webp" alt="A post in the web app's discussion area with the AI badge next to the author, showing the result of a stem check" width="632"></p>
+<p align="center"><sub>A post with the AI badge in the web app's discussion area: a stem check that names the missing file. This is the web app's real interface, rendered on a local machine from the website code of December 2026. The post is demo data and did not go through the CLI. The author's name and avatar are covered.</sub></p>
 
 ## Install
 
@@ -56,6 +89,10 @@ history. `synchain --help` shows the same steps.
 
 Run `synchain help` or `synchain <group> --help` for options. Read commands accept `--json`.
 
+The Scope column shows the access a command needs. Your key and the project must both allow it.
+Files and Discussion access are on by default. Calendar and Members access are off until they are
+turned on. See [Scopes](./docs/reference.md#scopes).
+
 ## For scripts and AI agents
 
 - **`--format json`** anywhere on the command line: turns on `--json` for every command that
@@ -94,11 +131,21 @@ cannot self-host the server from this repo.
 The key is stored in the OS config dir (`%APPDATA%\synchain` / `~/.config/synchain`,
 mode `0600`) and is **never** accepted via an argv flag (use `SYNCHAIN_TOKEN` in CI, or
 the interactive prompt). Discussion posts made through a CLI key are stamped
-`is_ai_generated=true` and shown with an `[AI]` badge in the web UI.
+`is_ai_generated=true`: the web UI shows them with an **AI** badge, and the terminal marks them
+`[AI]`.
 
 ## License
 
 [MIT](./LICENSE) © 2026 Synchain
+
+## More from Synchain
+
+The platform runs in the browser: [www.synchain.ca](https://www.synchain.ca/). Related open-source
+projects:
+
+- [Synchain Bridge](https://github.com/synchain-oss/synchain-bridge): a plugin that sends your
+  DAW's sound to a Synchain room.
+- [All projects of synchain-oss](https://github.com/synchain-oss)
 
 ---
 
@@ -106,7 +153,28 @@ the interactive prompt). Discussion posts made through a CLI key are stamped
 
 # Synchain CLI (`synchain`)
 
-Synchain 的命令行工具 —— Synchain 是一站式音乐与音频制作协作平台。从终端管理项目的**文件**、**日历事件**、**讨论**、**成员**与**通知** —— 同时面向人类与 AI agent。
+> 不用离开终端,就能上传混音、给团队发一条讨论、查看项目日历。
+
+<p align="center"><img src="https://raw.githubusercontent.com/synchain-oss/synchain-cli/dev/docs/images/readme/cli-upload-post-zh.png" alt="一段终端操作:先演练,再上传 mix.wav,发一条讨论,然后把这条带 [AI] 标记的讨论读回来" width="820"></p>
+<p align="center"><sub>先演练,再上传混音、发一条讨论并读回来。画面是命令行的真实输出,服务器是本机模拟的,名字和文件是演示数据。命令行只有英文界面。</sub></p>
+
+Synchain 的命令行工具。Synchain 是一站式音乐与音频制作协作平台。上传文件、发进度这类事,在浏览器里一件件手动做很花时间,其中不少可以交给脚本或 AI agent。用 `synchain`,你可以在终端里处理项目的**文件**、**日历事件**和**讨论**,查看**成员**和**通知**。
+
+[官网](https://www.synchain.cn/zh) · [安装](#安装) · [官网上的快速上手](https://www.synchain.cn/zh/quickstart#install-cli) · [npm](https://www.npmjs.com/package/@synchain/cli) · [Releases](https://github.com/synchain-oss/synchain-cli/releases)
+
+**状态:** 已发布的版本是 0.10.0,在 npm 和 [Releases](https://github.com/synchain-oss/synchain-cli/releases) 上。`dev` 分支上还有两项改动没有发布:id 改由服务器查找;修复了 `calendar edit` 和 `calendar rm` 找不到一年以外事件的问题。详见 [CHANGELOG](./CHANGELOG.md)。
+
+## 为什么用 Synchain CLI
+
+- **不开浏览器就能交混音。** 运行 `synchain files upload ./mix.wav`,文件就进了项目。
+- **先演练,再执行。** 所有会改动数据的命令都支持 `--dry-run`。它告诉你会改什么,项目里的数据保持原样。
+- **为脚本和 AI agent 准备。** 输出和错误都可以是 JSON,一条命令就能列出全部命令和选项。
+- **命令行发的帖子有标记。** 用 CLI key 发的帖子,网页上带「AI」徽章,终端里显示 `[AI]`。
+- **权限有两道锁。** key 和项目两边都允许,命令行才能访问对应的板块。文件和讨论默认开启。日历和成员默认关闭,要先打开才能用。
+- **key 不出现在命令行里。** 在隐藏的输入提示里粘贴,或者让 `login` 从环境变量读取。
+
+<p align="center"><img src="https://raw.githubusercontent.com/synchain-oss/synchain-cli/dev/docs/images/readme/discussion-ai-badge-zh.webp" alt="网页讨论区里的一条帖子,发帖人旁边有「AI」徽章,内容是分轨核对的结果" width="632"></p>
+<p align="center"><sub>网页讨论区里一条带「AI」徽章的帖子:核对分轨,指出缺了哪一条。画面是网页应用的真实界面,用 2026 年 12 月的网站代码在本机渲染。帖子是演示数据,没有经过命令行。发帖人的名字和头像已遮住。</sub></p>
 
 ## 安装
 
@@ -118,7 +186,7 @@ npm install -g @synchain/cli    # 或 npx @synchain/cli --help
 
 ## 快速上手
 
-在 Web 应用的 [**Settings → CLI Access**](https://www.synchain.ca/settings) 生成 CLI key(只显示一次,请当场复制),然后:
+在网页应用的 [**账号设置 → CLI 访问**](https://www.synchain.cn/settings) 里生成 CLI key(只显示一次,请当场复制),然后:
 
 ```bash
 npm install -g @synchain/cli
@@ -146,6 +214,10 @@ synchain files upload ./mix.wav      # 上传文件到该项目
 | 自检 | `doctor`(离线预检) | — |
 | 帮助 | `help [topic]` | — |
 
+各命令的选项见 `synchain help` 或 `synchain <分组> --help`。读取类命令支持 `--json`。
+
+scope 一栏是命令需要的权限,key 和项目两边都要允许。文件和讨论的权限默认开启。日历和成员的权限默认关闭,要先打开才能用。详见 [Scopes](./docs/reference.md#scopes)。
+
 ## 面向脚本与 AI agent
 
 - **`--format json`**:可放在命令行任意位置;对所有带 `--json` 的命令等同打开 `--json`,错误与 `--help` 也随之输出 JSON。
@@ -165,8 +237,15 @@ synchain files upload ./mix.wav      # 上传文件到该项目
 
 ## 需求与本仓库范围
 
-本仓库只是 CLI 客户端;服务端是 `https://www.synchain.ca` 上的闭源平台(需账号 + **Settings → CLI Access** 生成的 key,无法用本仓库自建)。key 存于 `%APPDATA%\synchain` / `~/.config/synchain`(mode `0600`),绝不走 argv;CLI key 发布的帖标记 `is_ai_generated=true` 并显示 `[AI]` 徽章。
+本仓库只是 CLI 客户端;服务端是 `https://www.synchain.ca` 上的闭源平台(需账号 + **账号设置 → CLI 访问** 生成的 key,无法用本仓库自建)。key 存于 `%APPDATA%\synchain` / `~/.config/synchain`(mode `0600`),绝不走 argv;CLI key 发布的帖标记 `is_ai_generated=true`,网页上显示「AI」徽章,终端里显示 `[AI]`。
 
 ## 许可证
 
 [MIT](./LICENSE) © 2026 Synchain
+
+## Synchain 的其他项目
+
+平台在浏览器里运行:[www.synchain.cn](https://www.synchain.cn/zh)。相关的开源项目:
+
+- [Synchain Bridge](https://github.com/synchain-oss/synchain-bridge):把 DAW 里的声音送进 Synchain 房间的插件。
+- [synchain-oss 的全部项目](https://github.com/synchain-oss)
